@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Question 8 — Air Pollutant Index (API) Analysis (2015)</title>
+<script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+<style>
+  body {
+    font-family: "Times New Roman", Times, Georgia, serif;
+    color: #111111;
+    background-color: #ffffff;
+    max-width: 840px;
+    margin: 32px auto;
+    padding: 0 24px;
+    line-height: 1.55;
+  }
+  h1 {
+    font-size: 20px;
+    border-bottom: 1.5px solid #111111;
+    padding-bottom: 6px;
+    margin-bottom: 20px;
+  }
+  h2 {
+    font-size: 16px;
+    margin-top: 28px;
+    margin-bottom: 10px;
+    text-decoration: underline;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 18px 0;
+    font-size: 14.5px;
+  }
+  th, td {
+    border: 1px solid #333333;
+    padding: 8px 10px;
+    text-align: left;
+  }
+  th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+  }
+  .num {
+    text-align: right;
+  }
+  .plot-wrap {
+    margin: 18px 0 24px 0;
+    border: 1px solid #cccccc;
+    padding: 10px;
+  }
+  .plot-title {
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 4px;
+    text-align: center;
+  }
+  .chart {
+    width: 100%;
+    height: 330px;
+  }
+  hr {
+    border: 0;
+    border-top: 1px solid #bbbbbb;
+    margin: 32px 0;
+  }
+</style>
+</head>
+<body>
+
+  <h1>Question 8: Air Pollutant Index (API) Analysis (2015)</h1>
+
+  <!-- PART A -->
+  <h2>Part (a): Melaka Stations</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Station</th>
+        <th class="num">Valid Days (n)</th>
+        <th class="num">Missing</th>
+        <th class="num">Average (Mean)</th>
+        <th class="num">Standard Deviation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>SMK Bukit Rambai, Melaka</td>
+        <td class="num">365</td>
+        <td class="num">0</td>
+        <td class="num">65.7836</td>
+        <td class="num">24.8693</td>
+      </tr>
+      <tr>
+        <td>Sekolah Tinggi Melaka, Melaka</td>
+        <td class="num">356</td>
+        <td class="num">9</td>
+        <td class="num">62.2079</td>
+        <td class="num">27.4200</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p><strong>Explanation:</strong> Both Melaka stations recorded annual average API levels in the Moderate range (51–100), with SMK Bukit Rambai (65.78) slightly higher than Sekolah Tinggi Melaka (62.21). Sekolah Tinggi Melaka had more Good days (148 vs. 60) and slightly wider variation (27.42 vs. 24.87). Both stations peaked above 100 (Unhealthy) during September and October 2015.</p>
+
+  <div class="plot-wrap">
+    <div class="plot-title">Figure 1: Monthly Mean API — Melaka Stations (2015)</div>
+    <div id="plotA1" class="chart"></div>
+  </div>
+
+  <div class="plot-wrap">
+    <div class="plot-title">Figure 2: API Spread (Boxplot) — Melaka Stations (2015)</div>
+    <div id="plotA2" class="chart"></div>
+  </div>
+
+  <div class="plot-wrap">
+    <div class="plot-title">Figure 3: Number of Days by Air Quality Category — Melaka Stations</div>
+    <div id="plotA3" class="chart"></div>
+  </div>
+
+  <hr>
+
+  <!-- PART B -->
+  <h2>Part (b): Johor Stations</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Station</th>
+        <th class="num">Valid Days (n)</th>
+        <th class="num">Missing</th>
+        <th class="num">Average (Mean)</th>
+        <th class="num">Standard Deviation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Sek. Men. Pasir Gudang 2, Pasir Gudang</td>
+        <td class="num">363</td>
+        <td class="num">2</td>
+        <td class="num">60.8457</td>
+        <td class="num">22.6518</td>
+      </tr>
+      <tr>
+        <td>SMA, Bandar Penawar, Kota Tinggi, Johor</td>
+        <td class="num">361</td>
+        <td class="num">4</td>
+        <td class="num">49.2382</td>
+        <td class="num">18.8538</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p><strong>Explanation:</strong> Sek. Men. Pasir Gudang 2 recorded an annual average API of 60.85 (Moderate) with a standard deviation of 22.65, whereas SMA Bandar Penawar recorded a lower average of 49.24 (Good) with a standard deviation of 18.85. SMA Bandar Penawar had 222 Good days (0–50), while Pasir Gudang 2 had 220 Moderate days and 26 Unhealthy days.</p>
+
+  <div class="plot-wrap">
+    <div class="plot-title">Figure 4: Monthly Mean API — Johor Stations (2015)</div>
+    <div id="plotB1" class="chart"></div>
+  </div>
+
+  <div class="plot-wrap">
+    <div class="plot-title">Figure 5: API Spread (Boxplot) — Johor Stations (2015)</div>
+    <div id="plotB2" class="chart"></div>
+  </div>
+
+  <div class="plot-wrap">
+    <div class="plot-title">Figure 6: Number of Days by Air Quality Category — Johor Stations</div>
+    <div id="plotB3" class="chart"></div>
+  </div>
+
+  <hr>
+
+  <!-- PART C -->
+  <h2>Part (c): Confidence Intervals and Hypothesis Tests</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Question</th>
+        <th>Test / Parameter</th>
+        <th>Result</th>
+        <th>Decision</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>c(i)</strong></td>
+        <td>92% Confidence Interval (Bukit Rambai &minus; Sek. Tinggi Melaka)</td>
+        <td>(0.1552, 6.9962)</td>
+        <td>92% confident Bukit Rambai mean API is 0.16 to 7.00 higher.</td>
+      </tr>
+      <tr>
+        <td><strong>c(ii)</strong></td>
+        <td>98% Confidence Interval (Pasir Gudang 2 &minus; Bandar Penawar)</td>
+        <td>(7.9966, 15.2184)</td>
+        <td>98% confident Pasir Gudang 2 mean API is 8.00 to 15.22 higher.</td>
+      </tr>
+      <tr>
+        <td><strong>c(iii)</strong></td>
+        <td>Hypothesis Test (&alpha; = 0.04): H<sub>0</sub>: &mu;<sub>1</sub> &le; &mu;<sub>2</sub> vs H<sub>1</sub>: &mu;<sub>1</sub> &gt; &mu;<sub>2</sub></td>
+        <td>t = 1.8327, p-value = 0.0336</td>
+        <td><strong>Reject H<sub>0</sub></strong> (0.0336 &lt; 0.04). Bukit Rambai mean API is greater.</td>
+      </tr>
+      <tr>
+        <td><strong>c(iv)</strong></td>
+        <td>Hypothesis Test (&alpha; = 0.02): H<sub>0</sub>: &mu;<sub>3</sub> = &mu;<sub>4</sub> vs H<sub>1</sub>: &mu;<sub>3</sub> &ne; &mu;<sub>4</sub></td>
+        <td>t = 7.4955, p-value = 2.001 &times; 10<sup>&minus;13</sup></td>
+        <td><strong>Reject H<sub>0</sub></strong> (p &lt; 0.02). Mean APIs are significantly different.</td>
+      </tr>
+    </tbody>
+  </table>
+
+<script>
+const D = {"br": {"n": 365, "missing": 0, "mean": 65.7836, "sd": 24.8693, "vals": [57.0, 59.0, 64.0, 61.0, 57.0, 60.0, 60.0, 53.0, 49.0, 56.0, 50.0, 53.0, 61.0, 61.0, 57.0, 62.0, 65.0, 64.0, 61.0, 64.0, 65.0, 67.0, 67.0, 66.0, 65.0, 65.0, 68.0, 64.0, 64.0, 56.0, 58.0, 57.0, 56.0, 57.0, 55.0, 57.0, 59.0, 60.0, 58.0, 57.0, 59.0, 64.0, 73.0, 71.0, 74.0, 60.0, 59.0, 58.0, 52.0, 43.0, 39.0, 43.0, 53.0, 64.0, 50.0, 56.0, 55.0, 56.0, 56.0, 56.0, 53.0, 57.0, 59.0, 59.0, 59.0, 54.0, 56.0, 58.0, 50.0, 52.0, 57.0, 60.0, 82.0, 70.0, 65.0, 61.0, 66.0, 74.0, 71.0, 86.0, 80.0, 68.0, 67.0, 62.0, 59.0, 62.0, 61.0, 59.0, 52.0, 50.0, 79.0, 53.0, 57.0, 57.0, 56.0, 72.0, 58.0, 58.0, 61.0, 57.0, 53.0, 52.0, 52.0, 57.0, 54.0, 58.0, 60.0, 61.0, 52.0, 61.0, 64.0, 73.0, 46.0, 52.0, 57.0, 52.0, 53.0, 51.0, 61.0, 51.0, 73.0, 44.0, 47.0, 50.0, 67.0, 63.0, 76.0, 59.0, 51.0, 53.0, 56.0, 55.0, 54.0, 51.0, 54.0, 51.0, 42.0, 51.0, 56.0, 54.0, 61.0, 60.0, 46.0, 52.0, 52.0, 56.0, 58.0, 51.0, 52.0, 50.0, 51.0, 58.0, 58.0, 59.0, 56.0, 56.0, 65.0, 52.0, 36.0, 35.0, 54.0, 55.0, 48.0, 37.0, 31.0, 39.0, 39.0, 61.0, 55.0, 56.0, 50.0, 51.0, 50.0, 53.0, 55.0, 55.0, 54.0, 53.0, 54.0, 55.0, 64.0, 64.0, 65.0, 67.0, 59.0, 60.0, 62.0, 64.0, 68.0, 58.0, 64.0, 70.0, 70.0, 66.0, 66.0, 61.0, 64.0, 59.0, 49.0, 40.0, 48.0, 52.0, 51.0, 53.0, 53.0, 54.0, 59.0, 55.0, 56.0, 53.0, 53.0, 61.0, 64.0, 58.0, 54.0, 39.0, 57.0, 58.0, 55.0, 51.0, 47.0, 59.0, 57.0, 48.0, 58.0, 54.0, 70.0, 58.0, 53.0, 63.0, 65.0, 64.0, 48.0, 47.0, 61.0, 73.0, 86.0, 83.0, 90.0, 67.0, 67.0, 66.0, 63.0, 70.0, 83.0, 80.0, 79.0, 74.0, 88.0, 127.0, 129.0, 113.0, 64.0, 116.0, 125.0, 171.0, 194.0, 191.0, 125.0, 131.0, 93.0, 92.0, 87.0, 78.0, 96.0, 110.0, 78.0, 78.0, 111.0, 113.0, 130.0, 141.0, 154.0, 125.0, 123.0, 170.0, 180.0, 116.0, 112.0, 102.0, 75.0, 77.0, 79.0, 91.0, 89.0, 109.0, 103.0, 82.0, 84.0, 106.0, 129.0, 159.0, 129.0, 121.0, 105.0, 107.0, 132.0, 118.0, 79.0, 97.0, 77.0, 52.0, 50.0, 49.0, 54.0, 45.0, 63.0, 53.0, 95.0, 52.0, 46.0, 49.0, 54.0, 60.0, 86.0, 68.0, 53.0, 55.0, 52.0, 40.0, 45.0, 74.0, 54.0, 57.0, 53.0, 59.0, 50.0, 52.0, 60.0, 54.0, 44.0, 48.0, 46.0, 44.0, 44.0, 48.0, 58.0, 58.0, 52.0, 48.0, 49.0, 59.0, 49.0, 138.0, 75.0, 53.0, 43.0, 41.0, 48.0, 49.0, 59.0, 62.0, 67.0, 70.0, 53.0, 81.0, 50.0, 50.0, 38.0, 41.0, 43.0, 41.0, 43.0, 53.0, 55.0], "monthly": [60.61, 57.18, 62.1, 57.6, 54.71, 51.47, 58.84, 60.74, 110.7, 104.1, 55.5, 55.42], "counts": [60, 270, 35, 0]}, "stm": {"n": 356, "missing": 9, "mean": 62.2079, "sd": 27.42, "vals": [36.0, 36.0, 70.0, 56.0, 78.0, 59.0, 40.0, 37.0, 18.0, 35.0, 33.0, 32.0, 39.0, 40.0, 37.0, 47.0, 49.0, 44.0, 43.0, 43.0, 47.0, 52.0, 48.0, 60.0, 73.0, 51.0, 63.0, 79.0, 34.0, 45.0, 41.0, 53.0, 38.0, 44.0, 35.0, 37.0, 43.0, 43.0, 51.0, 48.0, 52.0, 55.0, 79.0, 60.0, 61.0, 60.0, 44.0, 47.0, 45.0, 36.0, 33.0, 43.0, 46.0, 74.0, 45.0, 47.0, 59.0, 50.0, 50.0, 50.0, 63.0, 64.0, 71.0, 76.0, 89.0, 77.0, 46.0, 56.0, 63.0, 63.0, 66.0, 77.0, 86.0, 82.0, 94.0, 80.0, 89.0, 92.0, 93.0, 81.0, 74.0, 55.0, 55.0, 50.0, 43.0, 48.0, 36.0, 37.0, 50.0, 40.0, 68.0, 49.0, 63.0, 55.0, 47.0, 60.0, 50.0, 42.0, 42.0, 36.0, 44.0, 46.0, 42.0, 43.0, 43.0, 56.0, 48.0, 41.0, 35.0, 55.0, 62.0, 65.0, 38.0, 43.0, 55.0, 33.0, 45.0, 39.0, 60.0, 45.0, 64.0, 29.0, 38.0, 42.0, 56.0, 57.0, 56.0, 45.0, 36.0, 27.0, 48.0, 43.0, 36.0, 41.0, 47.0, 28.0, 27.0, 22.0, 36.0, 51.0, 50.0, 43.0, 48.0, 50.0, 42.0, 55.0, 40.0, 42.0, 61.0, 35.0, 39.0, 34.0, 57.0, 41.0, 31.0, 42.0, 35.0, 37.0, 38.0, 64.0, 47.0, 44.0, 40.0, 37.0, 43.0, 47.0, 51.0, 55.0, 55.0, 51.0, 51.0, 56.0, 56.0, 65.0, 67.0, 65.0, 67.0, 66.0, 64.0, 68.0, 61.0, 61.0, 70.0, 72.0, 62.0, 61.0, 56.0, 60.0, 57.0, 49.0, 50.0, 49.0, 51.0, 67.0, 53.0, 68.0, 52.0, 57.0, 55.0, 56.0, 53.0, 47.0, 57.0, 65.0, 56.0, 52.0, 42.0, 46.0, 47.0, 49.0, 47.0, 50.0, 58.0, 55.0, 49.0, 67.0, 57.0, 61.0, 57.0, 53.0, 65.0, 65.0, 65.0, 54.0, 48.0, 60.0, 71.0, 82.0, 80.0, 94.0, 68.0, 72.0, 66.0, 66.0, 64.0, 78.0, 79.0, 74.0, 79.0, 89.0, 120.0, 116.0, 112.0, 69.0, 104.0, 124.0, 167.0, 176.0, 173.0, 131.0, 132.0, 82.0, 87.0, 83.0, 88.0, 92.0, 106.0, 84.0, 82.0, 136.0, 131.0, 140.0, 140.0, 146.0, 124.0, 123.0, 165.0, 174.0, 118.0, 110.0, 102.0, 77.0, 90.0, 79.0, 92.0, 102.0, 130.0, 100.0, 92.0, 86.0, 111.0, 136.0, 157.0, 119.0, 115.0, 102.0, 104.0, 138.0, 121.0, 79.0, 79.0, 73.0, 59.0, 47.0, 71.0, 68.0, 41.0, 76.0, 64.0, 78.0, 53.0, 52.0, 57.0, 68.0, 56.0, 84.0, 53.0, 51.0, 62.0, 51.0, 45.0, 73.0, 90.0, 59.0, 49.0, 49.0, 45.0, 50.0, 51.0, 55.0, 49.0, 42.0, 42.0, 40.0, 43.0, 48.0, 44.0, 42.0, 55.0, 53.0, 38.0, 37.0, 44.0, 45.0, 40.0, 43.0, 68.0, 35.0, 54.0, 51.0, 59.0, 42.0, 48.0, 80.0, 80.0, 72.0, 89.0, 67.0, 59.0, 41.0, 36.0, 35.0, 31.0, 34.0, 42.0, 41.0], "monthly": [47.26, 49.21, 66.0, 48.33, 42.82, 45.88, 59.53, 60.23, 109.47, 105.65, 56.53, 50.1], "counts": [148, 174, 34, 0]}, "pg2": {"n": 363, "missing": 2, "mean": 60.8457, "sd": 22.6518, "vals": [50.0, 52.0, 55.0, 48.0, 40.0, 36.0, 36.0, 34.0, 29.0, 32.0, 36.0, 41.0, 42.0, 40.0, 45.0, 45.0, 50.0, 49.0, 53.0, 54.0, 56.0, 58.0, 59.0, 57.0, 61.0, 61.0, 54.0, 46.0, 39.0, 41.0, 45.0, 50.0, 50.0, 51.0, 45.0, 47.0, 42.0, 49.0, 51.0, 51.0, 51.0, 54.0, 56.0, 54.0, 53.0, 55.0, 48.0, 49.0, 44.0, 40.0, 38.0, 41.0, 40.0, 40.0, 44.0, 45.0, 44.0, 45.0, 39.0, 39.0, 40.0, 46.0, 59.0, 49.0, 48.0, 48.0, 40.0, 46.0, 51.0, 41.0, 42.0, 44.0, 42.0, 35.0, 39.0, 42.0, 68.0, 63.0, 110.0, 75.0, 57.0, 51.0, 48.0, 41.0, 41.0, 42.0, 38.0, 42.0, 40.0, 37.0, 46.0, 63.0, 57.0, 50.0, 93.0, 52.0, 35.0, 35.0, 36.0, 38.0, 42.0, 40.0, 40.0, 35.0, 38.0, 48.0, 55.0, 61.0, 56.0, 69.0, 83.0, 57.0, 56.0, 55.0, 45.0, 52.0, 55.0, 50.0, 49.0, 79.0, 52.0, 51.0, 52.0, 54.0, 54.0, 52.0, 53.0, 48.0, 49.0, 49.0, 46.0, 49.0, 48.0, 55.0, 55.0, 47.0, 50.0, 52.0, 46.0, 44.0, 51.0, 51.0, 52.0, 50.0, 54.0, 50.0, 53.0, 51.0, 49.0, 50.0, 57.0, 53.0, 55.0, 56.0, 52.0, 56.0, 57.0, 53.0, 54.0, 55.0, 54.0, 54.0, 49.0, 59.0, 61.0, 66.0, 63.0, 55.0, 55.0, 55.0, 55.0, 61.0, 63.0, 62.0, 59.0, 56.0, 53.0, 58.0, 59.0, 61.0, 68.0, 68.0, 64.0, 64.0, 65.0, 66.0, 68.0, 64.0, 65.0, 63.0, 58.0, 60.0, 56.0, 53.0, 56.0, 57.0, 55.0, 55.0, 53.0, 56.0, 57.0, 56.0, 57.0, 52.0, 53.0, 60.0, 60.0, 51.0, 56.0, 58.0, 54.0, 55.0, 51.0, 55.0, 59.0, 59.0, 59.0, 62.0, 60.0, 64.0, 65.0, 65.0, 61.0, 59.0, 58.0, 60.0, 60.0, 59.0, 66.0, 68.0, 72.0, 77.0, 78.0, 71.0, 74.0, 75.0, 64.0, 57.0, 60.0, 60.0, 55.0, 64.0, 69.0, 73.0, 73.0, 74.0, 80.0, 76.0, 87.0, 81.0, 110.0, 127.0, 89.0, 114.0, 117.0, 104.0, 91.0, 83.0, 80.0, 103.0, 89.0, 72.0, 78.0, 107.0, 163.0, 201.0, 134.0, 86.0, 115.0, 130.0, 134.0, 127.0, 112.0, 122.0, 115.0, 116.0, 127.0, 108.0, 64.0, 69.0, 73.0, 78.0, 86.0, 92.0, 92.0, 71.0, 91.0, 89.0, 97.0, 106.0, 85.0, 98.0, 92.0, 128.0, 154.0, 126.0, 109.0, 107.0, 81.0, 59.0, 50.0, 51.0, 53.0, 51.0, 51.0, 58.0, 91.0, 90.0, 65.0, 63.0, 91.0, 72.0, 62.0, 91.0, 59.0, 51.0, 42.0, 40.0, 62.0, 47.0, 44.0, 45.0, 52.0, 55.0, 88.0, 57.0, 56.0, 53.0, 34.0, 44.0, 48.0, 63.0, 48.0, 47.0, 48.0, 52.0, 50.0, 54.0, 48.0, 53.0, 52.0, 50.0, 53.0, 51.0, 44.0, 40.0, 56.0, 59.0, 64.0, 63.0, 66.0, 63.0, 58.0, 63.0, 65.0, 54.0, 33.0, 35.0, 36.0, 38.0, 37.0, 37.0, 40.0], "monthly": [46.58, 47.0, 48.52, 51.41, 51.48, 56.72, 59.19, 62.65, 100.13, 95.97, 59.27, 50.23], "counts": [116, 220, 26, 1]}, "bp": {"n": 361, "missing": 4, "mean": 49.2382, "sd": 18.8538, "vals": [48.0, 55.0, 56.0, 51.0, 42.0, 41.0, 37.0, 34.0, 29.0, 33.0, 39.0, 42.0, 41.0, 40.0, 43.0, 48.0, 50.0, 51.0, 51.0, 51.0, 54.0, 55.0, 55.0, 52.0, 58.0, 57.0, 51.0, 42.0, 38.0, 40.0, 47.0, 49.0, 48.0, 47.0, 37.0, 49.0, 48.0, 53.0, 53.0, 49.0, 51.0, 51.0, 50.0, 49.0, 46.0, 44.0, 44.0, 39.0, 37.0, 37.0, 39.0, 37.0, 33.0, 34.0, 41.0, 41.0, 34.0, 31.0, 33.0, 34.0, 43.0, 43.0, 43.0, 47.0, 46.0, 35.0, 34.0, 36.0, 35.0, 38.0, 38.0, 37.0, 33.0, 38.0, 39.0, 39.0, 45.0, 60.0, 59.0, 55.0, 49.0, 46.0, 37.0, 40.0, 40.0, 39.0, 39.0, 36.0, 40.0, 39.0, 35.0, 54.0, 66.0, 58.0, 43.0, 35.0, 31.0, 30.0, 32.0, 50.0, 52.0, 48.0, 40.0, 41.0, 41.0, 59.0, 60.0, 60.0, 53.0, 54.0, 53.0, 45.0, 37.0, 46.0, 46.0, 48.0, 47.0, 46.0, 47.0, 52.0, 53.0, 56.0, 54.0, 55.0, 51.0, 49.0, 45.0, 54.0, 53.0, 53.0, 55.0, 53.0, 53.0, 44.0, 55.0, 58.0, 50.0, 53.0, 57.0, 55.0, 57.0, 52.0, 62.0, 57.0, 57.0, 52.0, 37.0, 37.0, 48.0, 51.0, 38.0, 31.0, 31.0, 30.0, 27.0, 31.0, 43.0, 43.0, 28.0, 34.0, 31.0, 37.0, 32.0, 51.0, 48.0, 33.0, 30.0, 32.0, 33.0, 42.0, 42.0, 44.0, 40.0, 36.0, 35.0, 42.0, 42.0, 49.0, 59.0, 56.0, 48.0, 53.0, 53.0, 46.0, 48.0, 55.0, 54.0, 37.0, 30.0, 31.0, 27.0, 24.0, 24.0, 29.0, 30.0, 29.0, 25.0, 32.0, 43.0, 35.0, 35.0, 37.0, 32.0, 34.0, 34.0, 23.0, 36.0, 37.0, 29.0, 29.0, 27.0, 26.0, 29.0, 25.0, 43.0, 41.0, 34.0, 45.0, 42.0, 35.0, 28.0, 38.0, 38.0, 37.0, 45.0, 44.0, 53.0, 53.0, 54.0, 60.0, 57.0, 55.0, 56.0, 53.0, 41.0, 43.0, 49.0, 49.0, 41.0, 52.0, 58.0, 65.0, 65.0, 67.0, 70.0, 62.0, 64.0, 63.0, 98.0, 104.0, 70.0, 83.0, 81.0, 75.0, 66.0, 58.0, 62.0, 80.0, 71.0, 59.0, 61.0, 77.0, 123.0, 136.0, 91.0, 60.0, 84.0, 116.0, 115.0, 124.0, 104.0, 92.0, 80.0, 100.0, 103.0, 90.0, 53.0, 57.0, 63.0, 64.0, 73.0, 79.0, 81.0, 58.0, 73.0, 71.0, 70.0, 79.0, 76.0, 77.0, 74.0, 120.0, 147.0, 100.0, 91.0, 85.0, 58.0, 33.0, 26.0, 30.0, 37.0, 35.0, 34.0, 42.0, 105.0, 76.0, 71.0, 63.0, 70.0, 43.0, 35.0, 55.0, 43.0, 40.0, 46.0, 50.0, 51.0, 49.0, 36.0, 28.0, 33.0, 55.0, 63.0, 46.0, 41.0, 35.0, 27.0, 35.0, 37.0, 47.0, 31.0, 30.0, 35.0, 38.0, 36.0, 31.0, 35.0, 39.0, 31.0, 32.0, 33.0, 30.0, 30.0, 31.0, 39.0, 46.0, 52.0, 50.0, 49.0, 48.0, 46.0, 53.0, 54.0, 48.0, 39.0, 36.0, 38.0, 35.0, 37.0, 46.0, 40.0], "monthly": [46.16, 43.37, 41.16, 46.54, 52.0, 37.41, 38.23, 41.9, 77.87, 78.42, 47.6, 39.29], "counts": [222, 128, 11, 0]}};
+const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const cats = ['Good (0–50)', 'Moderate (51–100)', 'Unhealthy (101–200)', 'Very Unhealthy (201–300)'];
+
+const commonLayout = {
+  margin: { t: 15, r: 20, b: 45, l: 55 },
+  font: { family: "Times New Roman, serif", size: 13, color: "#111111" },
+  paper_bgcolor: "#ffffff",
+  plot_bgcolor: "#ffffff"
+};
+
+// Figure 1: Melaka Monthly Mean
+Plotly.newPlot('plotA1', [
+  { x: months, y: D.br.monthly, name: 'SMK Bukit Rambai', type: 'bar', marker: { color: '#1f4e78' } },
+  { x: months, y: D.stm.monthly, name: 'Sekolah Tinggi Melaka', type: 'bar', marker: { color: '#d97706' } }
+], {
+  ...commonLayout,
+  barmode: 'group',
+  xaxis: { title: 'Month', showline: true, linecolor: '#333' },
+  yaxis: { title: 'Mean API', range: [0, 125], showline: true, linecolor: '#333' },
+  shapes: [
+    { type: 'line', xref: 'paper', x0: 0, x1: 1, y0: 50, y1: 50, line: { color: '#548235', width: 1.2, dash: 'dash' } },
+    { type: 'line', xref: 'paper', x0: 0, x1: 1, y0: 100, y1: 100, line: { color: '#c00000', width: 1.2, dash: 'dash' } }
+  ]
+}, { displayModeBar: false, responsive: true });
+
+// Figure 2: Melaka Boxplot
+Plotly.newPlot('plotA2', [
+  { y: D.br.vals, name: 'SMK Bukit Rambai', type: 'box', marker: { color: '#1f4e78' } },
+  { y: D.stm.vals, name: 'Sekolah Tinggi Melaka', type: 'box', marker: { color: '#d97706' } }
+], {
+  ...commonLayout,
+  xaxis: { showline: true, linecolor: '#333' },
+  yaxis: { title: 'API', showline: true, linecolor: '#333' },
+  shapes: [
+    { type: 'line', xref: 'paper', x0: 0, x1: 1, y0: 50, y1: 50, line: { color: '#548235', width: 1.2, dash: 'dash' } },
+    { type: 'line', xref: 'paper', x0: 0, x1: 1, y0: 100, y1: 100, line: { color: '#c00000', width: 1.2, dash: 'dash' } }
+  ]
+}, { displayModeBar: false, responsive: true });
+
+// Figure 3: Melaka Category Bar
+Plotly.newPlot('plotA3', [
+  { x: cats, y: D.br.counts, name: 'SMK Bukit Rambai', type: 'bar', text: D.br.counts.map(String), textposition: 'outside', marker: { color: '#1f4e78' } },
+  { x: cats, y: D.stm.counts, name: 'Sekolah Tinggi Melaka', type: 'bar', text: D.stm.counts.map(String), textposition: 'outside', marker: { color: '#d97706' } }
+], {
+  ...commonLayout,
+  barmode: 'group',
+  xaxis: { showline: true, linecolor: '#333' },
+  yaxis: { title: 'Number of Days', range: [0, 310], showline: true, linecolor: '#333' }
+}, { displayModeBar: false, responsive: true });
+
+// Figure 4: Johor Monthly Mean
+Plotly.newPlot('plotB1', [
+  { x: months, y: D.pg2.monthly, name: 'Sek. Men. Pasir Gudang 2', type: 'bar', marker: { color: '#2f5597' } },
+  { x: months, y: D.bp.monthly, name: 'SMA Bandar Penawar', type: 'bar', marker: { color: '#548235' } }
+], {
+  ...commonLayout,
+  barmode: 'group',
+  xaxis: { title: 'Month', showline: true, linecolor: '#333' },
+  yaxis: { title: 'Mean API', range: [0, 115], showline: true, linecolor: '#333' },
+  shapes: [
+    { type: 'line', xref: 'paper', x0: 0, x1: 1, y0: 50, y1: 50, line: { color: '#548235', width: 1.2, dash: 'dash' } },
+    { type: 'line', xref: 'paper', x0: 0, x1: 1, y0: 100, y1: 100, line: { color: '#c00000', width: 1.2, dash: 'dash' } }
+  ]
+}, { displayModeBar: false, responsive: true });
+
+// Figure 5: Johor Boxplot
+Plotly.newPlot('plotB2', [
+  { y: D.pg2.vals, name: 'Sek. Men. Pasir Gudang 2', type: 'box', marker: { color: '#2f5597' } },
+  { y: D.bp.vals, name: 'SMA Bandar Penawar', type: 'box', marker: { color: '#548235' } }
+], {
+  ...commonLayout,
+  xaxis: { showline: true, linecolor: '#333' },
+  yaxis: { title: 'API', showline: true, linecolor: '#333' },
+  shapes: [
+    { type: 'line', xref: 'paper', x0: 0, x1: 1, y0: 50, y1: 50, line: { color: '#548235', width: 1.2, dash: 'dash' } },
+    { type: 'line', xref: 'paper', x0: 0, x1: 1, y0: 100, y1: 100, line: { color: '#c00000', width: 1.2, dash: 'dash' } }
+  ]
+}, { displayModeBar: false, responsive: true });
+
+// Figure 6: Johor Category Bar
+Plotly.newPlot('plotB3', [
+  { x: cats, y: D.pg2.counts, name: 'Sek. Men. Pasir Gudang 2', type: 'bar', text: D.pg2.counts.map(String), textposition: 'outside', marker: { color: '#2f5597' } },
+  { x: cats, y: D.bp.counts, name: 'SMA Bandar Penawar', type: 'bar', text: D.bp.counts.map(String), textposition: 'outside', marker: { color: '#548235' } }
+], {
+  ...commonLayout,
+  barmode: 'group',
+  xaxis: { showline: true, linecolor: '#333' },
+  yaxis: { title: 'Number of Days', range: [0, 260], showline: true, linecolor: '#333' }
+}, { displayModeBar: false, responsive: true });
+</script>
+</body>
+</html>

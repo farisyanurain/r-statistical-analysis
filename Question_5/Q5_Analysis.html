@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Question 5 — Sample Mean and Sample Proportion</title>
+<script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+<style>
+  body {
+    font-family: "Times New Roman", Times, Georgia, serif;
+    color: #111111;
+    background-color: #ffffff;
+    max-width: 820px;
+    margin: 32px auto;
+    padding: 0 24px;
+    line-height: 1.55;
+  }
+  h1 {
+    font-size: 20px;
+    border-bottom: 1.5px solid #111111;
+    padding-bottom: 6px;
+    margin-bottom: 20px;
+  }
+  h2 {
+    font-size: 16px;
+    margin-top: 28px;
+    margin-bottom: 10px;
+    text-decoration: underline;
+  }
+  p.given {
+    margin: 6px 0 12px 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px 0;
+    font-size: 14.5px;
+  }
+  th, td {
+    border: 1px solid #333333;
+    padding: 8px 10px;
+    text-align: left;
+  }
+  th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+  }
+  .num {
+    text-align: right;
+  }
+  .plot-wrap {
+    margin: 18px 0 26px 0;
+    border: 1px solid #cccccc;
+    padding: 10px;
+  }
+  .plot-title {
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 4px;
+    text-align: center;
+  }
+  .chart {
+    width: 100%;
+    height: 330px;
+  }
+  hr {
+    border: 0;
+    border-top: 1px solid #bbbbbb;
+    margin: 32px 0;
+  }
+</style>
+</head>
+<body>
+
+  <h1>Question 5: Sample Mean and Sample Proportion</h1>
+
+  <!-- PART A -->
+  <h2>Part A: Sample Mean</h2>
+  <p class="given"><strong>Given:</strong> Population mean (&mu;) = 800, Population standard deviation (&sigma;) = 40, Sample size (n) = 16</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Task</th>
+        <th>Formula</th>
+        <th class="num">Answer</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Mean of Sample Mean (&mu;<sub>x&#772;</sub>)</td>
+        <td>&mu;<sub>x&#772;</sub> = &mu;</td>
+        <td class="num">800</td>
+      </tr>
+      <tr>
+        <td>Standard Error (&sigma;<sub>x&#772;</sub>)</td>
+        <td>&sigma; / &radic;n = 40 / &radic;16</td>
+        <td class="num">10</td>
+      </tr>
+      <tr>
+        <td>Z-Score at 775</td>
+        <td>(775 &minus; 800) / 10</td>
+        <td class="num">&minus;2.50</td>
+      </tr>
+      <tr>
+        <td>Probability P(X&#772; &lt; 775)</td>
+        <td>P(Z &lt; &minus;2.50)</td>
+        <td class="num">0.0062</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p><strong>Explanation:</strong> The sample mean is centered at 800 with a standard error of 10. A sample mean of 775 is 2.50 standard errors below 800, giving a probability of 0.0062 (0.62%) that the sample mean is less than 775.</p>
+
+  <div class="plot-wrap">
+    <div class="plot-title">Figure 1: Sample Mean Distribution and P(X&#772; &lt; 775)</div>
+    <div id="plotA1" class="chart"></div>
+  </div>
+
+  <div class="plot-wrap">
+    <div class="plot-title">Figure 2: Sample Mean Histogram (n = 16)</div>
+    <div id="plotA2" class="chart"></div>
+  </div>
+
+  <hr>
+
+  <!-- PART B -->
+  <h2>Part B: Sample Proportion</h2>
+  <p class="given"><strong>Given:</strong> Population proportion (p) = 0.97, Sample size (n) = 100</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Task</th>
+        <th>Formula</th>
+        <th class="num">Answer</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Mean of Sample Proportion (&mu;<sub>p&#770;</sub>)</td>
+        <td>&mu;<sub>p&#770;</sub> = p</td>
+        <td class="num">0.97</td>
+      </tr>
+      <tr>
+        <td>Standard Deviation (&sigma;<sub>p&#770;</sub>)</td>
+        <td>&radic;[p(1 &minus; p) / n] = &radic;[0.97 &times; 0.03 / 100]</td>
+        <td class="num">0.0171</td>
+      </tr>
+      <tr>
+        <td>Normal Condition Check</td>
+        <td>np = 100(0.97) = 97; nq = 100(0.03) = 3</td>
+        <td class="num">Not Normal (nq = 3 &lt; 5)</td>
+      </tr>
+      <tr>
+        <td>Probability</td>
+        <td>From Sample Proportion Distribution</td>
+        <td class="num">0.0812</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p><strong>Explanation:</strong> The sample proportion has a mean of 0.97 and a standard deviation of 0.0171. Since nq = 3 is less than 5, the normal condition is not met.</p>
+
+  <div class="plot-wrap">
+    <div class="plot-title">Figure 3: Sample Proportion Distribution (p = 0.97, n = 100)</div>
+    <div id="plotB1" class="chart"></div>
+  </div>
+
+  <div class="plot-wrap">
+    <div class="plot-title">Figure 4: Normal Condition Check (np and nq)</div>
+    <div id="plotB2" class="chart"></div>
+  </div>
+
+<script>
+function normPDF(x, mu, sd) {
+  return (1 / (sd * Math.sqrt(2 * Math.PI))) * Math.exp(-0.5 * Math.pow((x - mu) / sd, 2));
+}
+
+const commonLayout = {
+  margin: { t: 15, r: 20, b: 45, l: 55 },
+  font: { family: "Times New Roman, serif", size: 13, color: "#111111" },
+  paper_bgcolor: "#ffffff",
+  plot_bgcolor: "#ffffff"
+};
+
+// Figure 1: Sample Mean Normal Curve
+const xA = [], yA = [], xTail = [], yTail = [];
+for (let x = 760; x <= 840; x += 0.25) {
+  const y = normPDF(x, 800, 10);
+  xA.push(x); yA.push(y);
+  if (x <= 775) { xTail.push(x); yTail.push(y); }
+}
+
+Plotly.newPlot('plotA1', [
+  { x: xA, y: yA, name: 'Normal Curve', mode: 'lines', line: { color: '#1f4e78', width: 2 } },
+  { x: xTail, y: yTail, name: 'P(X̄ < 775) = 0.0062', fill: 'tozeroy', type: 'scatter', mode: 'none', fillcolor: 'rgba(192, 0, 0, 0.35)' }
+], {
+  ...commonLayout,
+  xaxis: { title: 'Sample Mean', showline: true, linecolor: '#333' },
+  yaxis: { title: 'Density', showline: true, linecolor: '#333' },
+  shapes: [
+    { type: 'line', x0: 800, x1: 800, y0: 0, y1: 0.042, line: { color: '#333', dash: 'dash', width: 1.2 } }
+  ]
+}, { displayModeBar: false, responsive: true });
+
+// Figure 2: Sample Mean Histogram
+let seed = 42;
+function rand() { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }
+const simMeans = [];
+for (let i = 0; i < 5000; i++) {
+  const u1 = rand() || 1e-9, u2 = rand();
+  const z = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+  simMeans.push(800 + 10 * z);
+}
+
+Plotly.newPlot('plotA2', [
+  { x: simMeans, type: 'histogram', histnorm: 'probability density', name: 'Sample Means', marker: { color: '#d9e1f2', line: { color: '#44546a', width: 1 } } },
+  { x: xA, y: yA, name: 'Normal Curve', mode: 'lines', line: { color: '#1f4e78', width: 2 } }
+], {
+  ...commonLayout,
+  xaxis: { title: 'Sample Mean', range: [760, 840], showline: true, linecolor: '#333' },
+  yaxis: { title: 'Density', showline: true, linecolor: '#333' }
+}, { displayModeBar: false, responsive: true });
+
+// Figure 3: Sample Proportion Distribution
+const xB = [], yB = [], xBTail = [], yBTail = [];
+const sdB = Math.sqrt(0.97 * 0.03 / 100);
+for (let x = 0.91; x <= 1.02; x += 0.0005) {
+  const y = normPDF(x, 0.97, sdB);
+  xB.push(x); yB.push(y);
+  if (x <= 0.9462) { xBTail.push(x); yBTail.push(y); }
+}
+
+Plotly.newPlot('plotB1', [
+  { x: xB, y: yB, name: 'Sample Proportion Curve', mode: 'lines', line: { color: '#1f4e78', width: 2 } },
+  { x: xBTail, y: yBTail, name: 'Probability = 0.0812', fill: 'tozeroy', type: 'scatter', mode: 'none', fillcolor: 'rgba(192, 0, 0, 0.35)' }
+], {
+  ...commonLayout,
+  xaxis: { title: 'Sample Proportion', showline: true, linecolor: '#333' },
+  yaxis: { title: 'Density', showline: true, linecolor: '#333' },
+  shapes: [
+    { type: 'line', x0: 0.97, x1: 0.97, y0: 0, y1: 24, line: { color: '#333', dash: 'dash', width: 1.2 } }
+  ]
+}, { displayModeBar: false, responsive: true });
+
+// Figure 4: np vs nq Check
+Plotly.newPlot('plotB2', [
+  {
+    x: ['np', 'nq'],
+    y: [97, 3],
+    type: 'bar',
+    text: ['97', '3'],
+    textposition: 'outside',
+    marker: { color: ['#548235', '#c00000'] }
+  }
+], {
+  ...commonLayout,
+  xaxis: { showline: true, linecolor: '#333' },
+  yaxis: { title: 'Value', range: [0, 112], showline: true, linecolor: '#333' },
+  shapes: [
+    { type: 'line', xref: 'paper', x0: 0, x1: 1, y0: 5, y1: 5, line: { color: '#333', width: 1.2, dash: 'dash' } }
+  ]
+}, { displayModeBar: false, responsive: true });
+</script>
+</body>
+</html>

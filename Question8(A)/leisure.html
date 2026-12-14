@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Question 8(a) — Graphs</title>
+<script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+<style>
+  body {
+    font-family: "Times New Roman", Times, Georgia, serif;
+    color: #111111;
+    background-color: #ffffff;
+    max-width: 820px;
+    margin: 28px auto;
+    padding: 0 20px;
+  }
+  .plot-wrap {
+    margin: 22px 0;
+    border: 1px solid #cccccc;
+    padding: 12px;
+  }
+  .plot-title {
+    font-weight: bold;
+    font-size: 14.5px;
+    margin-bottom: 6px;
+    text-align: center;
+  }
+  .chart {
+    width: 100%;
+    height: 350px;
+  }
+</style>
+</head>
+<body>
+
+  <div class="plot-wrap">
+    <div class="plot-title">Figure 1(b)(i): Average Weekly Leisure Hours by Gender</div>
+    <div id="plotBar" class="chart"></div>
+  </div>
+
+  <div class="plot-wrap">
+    <div class="plot-title">Figure 1(b)(ii): Boxplot of Weekly Leisure Hours by Gender</div>
+    <div id="plotBox" class="chart"></div>
+  </div>
+
+  <div class="plot-wrap">
+    <div class="plot-title">Figure 1(b)(iii): Average Weekly Leisure Hours Across Faculties by Gender</div>
+    <div id="plotGrouped" class="chart"></div>
+  </div>
+
+<script>
+const surveyData = [
+  { gender: "Female", faculty: "FTMK", hours: 15 },
+  { gender: "Male",   faculty: "FAIX", hours: 22 },
+  { gender: "Male",   faculty: "FTKE", hours: 48 },
+  { gender: "Female", faculty: "FTKM", hours: 19 },
+  { gender: "Female", faculty: "FTMK", hours: 20 },
+  { gender: "Female", faculty: "FPTT", hours: 20 },
+  { gender: "Female", faculty: "FAIX", hours: 14 },
+  { gender: "Female", faculty: "FAIX", hours: 11 },
+  { gender: "Male",   faculty: "FTMK", hours: 5  },
+  { gender: "Female", faculty: "FTKM", hours: 18 },
+  { gender: "Male",   faculty: "FAIX", hours: 20 },
+  { gender: "Female", faculty: "FTMK", hours: 30 },
+  { gender: "Male",   faculty: "FTKM", hours: 16 },
+  { gender: "Male",   faculty: "FPTT", hours: 24 },
+  { gender: "Female", faculty: "FTKE", hours: 12 },
+  { gender: "Male",   faculty: "FTKE", hours: 26 },
+  { gender: "Female", faculty: "FPTT", hours: 17 },
+  { gender: "Male",   faculty: "FTMK", hours: 18 },
+  { gender: "Female", faculty: "FTKE", hours: 10 },
+  { gender: "Male",   faculty: "FTKM", hours: 21 }
+];
+
+const mean = arr => arr.reduce((a, b) => a + b, 0) / arr.length;
+
+const females = surveyData.filter(d => d.gender === "Female").map(d => d.hours);
+const males   = surveyData.filter(d => d.gender === "Male").map(d => d.hours);
+const meanF   = mean(females);
+const meanM   = mean(males);
+
+const faculties = [...new Set(surveyData.map(d => d.faculty))].sort();
+const fMeans = faculties.map(fac => {
+  const vals = surveyData.filter(d => d.faculty === fac && d.gender === "Female").map(d => d.hours);
+  return vals.length ? mean(vals) : 0;
+});
+const mMeans = faculties.map(fac => {
+  const vals = surveyData.filter(d => d.faculty === fac && d.gender === "Male").map(d => d.hours);
+  return vals.length ? mean(vals) : 0;
+});
+
+const commonLayout = {
+  margin: { t: 15, r: 20, b: 45, l: 55 },
+  font: { family: "Times New Roman, serif", size: 13, color: "#111111" },
+  paper_bgcolor: "#ffffff",
+  plot_bgcolor: "#ffffff"
+};
+
+Plotly.newPlot("plotBar", [{
+  x: ["Female", "Male"],
+  y: [meanF, meanM],
+  type: "bar",
+  text: [meanF.toFixed(2), meanM.toFixed(2)],
+  textposition: "outside",
+  marker: { color: ["#1f4e78", "#d97706"] }
+}], {
+  ...commonLayout,
+  xaxis: { title: "Gender", showline: true, linecolor: "#333" },
+  yaxis: { title: "Average Weekly Hours", range: [0, Math.max(meanF, meanM) * 1.25], showline: true, linecolor: "#333" }
+}, { displayModeBar: false, responsive: true });
+
+Plotly.newPlot("plotBox", [
+  { y: females, name: "Female", type: "box", marker: { color: "#1f4e78" } },
+  { y: males,   name: "Male",   type: "box", marker: { color: "#d97706" } }
+], {
+  ...commonLayout,
+  xaxis: { showline: true, linecolor: "#333" },
+  yaxis: { title: "Weekly Leisure Hours", showline: true, linecolor: "#333" }
+}, { displayModeBar: false, responsive: true });
+
+Plotly.newPlot("plotGrouped", [
+  { x: faculties, y: fMeans, name: "Female", type: "bar", marker: { color: "#1f4e78" } },
+  { x: faculties, y: mMeans, name: "Male",   type: "bar", marker: { color: "#d97706" } }
+], {
+  ...commonLayout,
+  barmode: "group",
+  xaxis: { title: "Faculty", showline: true, linecolor: "#333" },
+  yaxis: { title: "Average Weekly Hours", showline: true, linecolor: "#333" }
+}, { displayModeBar: false, responsive: true });
+</script>
+</body>
+</html>

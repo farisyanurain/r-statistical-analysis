@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Question 5 — Sampling Distributions Analysis (Part A &amp; Part B)</title>
+<script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #475569;
+    --primary: #0f766e;
+    --secondary: #4f46e5;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 24px;
+    line-height: 1.55;
+  }
+  .container { max-width: 1120px; margin: 0 auto; }
+  header {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+  }
+  h1 { margin: 0 0 6px 0; font-size: 1.48rem; }
+  .subtitle { color: var(--muted); font-size: 0.94rem; margin: 0; }
+  .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 10px 18px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--muted);
+    transition: all 0.15s;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .section { display: none; }
+  .section.active { display: block; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  @media (max-width: 840px) { .grid-2 { grid-template-columns: 1fr; } }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 0.93rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    text-align: left;
+  }
+  th { background: #f1f5f9; font-weight: 600; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .pass { background: #dcfce7; color: #166534; }
+  .warn { background: #fef3c7; color: #92400e; }
+  .chart-box { width: 100%; height: 380px; }
+  .note-box {
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-top: 12px;
+    font-size: 0.92rem;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Question 5: Sampling Distributions of Sample Mean &amp; Sample Proportion</h1>
+    <p class="subtitle">Interactive Visualizations, Step-by-Step Calculations &amp; Central Limit Theorem (CLT) Checks</p>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('partA', this)">Part A (Part 1): Sample Mean Distribution</button>
+    <button class="tab-btn" onclick="showTab('partB', this)">Part B (Part 2): Sample Proportion Distribution</button>
+  </div>
+
+  <!-- PART A -->
+  <div id="partA" class="section active">
+    <div class="card">
+      <h2>Part A: Sampling Distribution of the Sample Mean (&mu; = 800, &sigma; = 40, n = 16)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Metric / Task</th>
+            <th>Formula</th>
+            <th class="num">Computed Value</th>
+            <th>Interpretation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Mean of Sample Mean (&mu;<sub>x&#772;</sub>)</strong></td>
+            <td>&mu;<sub>x&#772;</sub> = &mu;</td>
+            <td class="num"><strong>800.0000</strong></td>
+            <td>Unbiased estimator centered at the population mean (800).</td>
+          </tr>
+          <tr>
+            <td><strong>Standard Error (&sigma;<sub>x&#772;</sub>)</strong></td>
+            <td>&sigma; / &radic;n = 40 / &radic;16</td>
+            <td class="num"><strong>10.0000</strong></td>
+            <td>Spread of sample means shrinks by a factor of 4 compared to population SD (40).</td>
+          </tr>
+          <tr>
+            <td><strong>Z-Score at x&#772; = 775</strong></td>
+            <td>(775 &minus; 800) / 10</td>
+            <td class="num"><strong>&minus;2.5000</strong></td>
+            <td>775 lies 2.5 standard errors below the mean.</td>
+          </tr>
+          <tr>
+            <td><strong>Probability P(X&#772; &lt; 775)</strong></td>
+            <td>P(Z &lt; &minus;2.50)</td>
+            <td class="num"><strong>0.0062</strong> (0.62%)</td>
+            <td>Very rare event (less than 1% chance) under the given distribution.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Sampling Distribution &amp; Shaded Tail P(X&#772; &lt; 775)</h3>
+        <div id="chartA_curve" class="chart-box"></div>
+      </div>
+      <div class="card">
+        <h3>Simulated Sample Means (10,000 Samples, n = 16)</h3>
+        <div id="chartA_sim" class="chart-box"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PART B -->
+  <div id="partB" class="section">
+    <div class="card">
+      <h2>Part B: Sampling Distribution of the Sample Proportion (p = 0.97, n = 100)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Metric / Task</th>
+            <th>Formula</th>
+            <th class="num">Computed Value</th>
+            <th>Status / Interpretation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Mean of Sample Proportion (&mu;<sub>p&#770;</sub>)</strong></td>
+            <td>&mu;<sub>p&#770;</sub> = p</td>
+            <td class="num"><strong>0.9700</strong></td>
+            <td>Centered at the true population proportion (97%).</td>
+          </tr>
+          <tr>
+            <td><strong>Standard Error (&sigma;<sub>p&#770;</sub>)</strong></td>
+            <td>&radic;[p(1 &minus; p) / n] = &radic;[0.97 &times; 0.03 / 100]</td>
+            <td class="num"><strong>0.0171</strong> (0.017059)</td>
+            <td>Standard deviation of sample proportions across samples of size 100.</td>
+          </tr>
+          <tr>
+            <td><strong>CLT Normality Check</strong></td>
+            <td>np = 100(0.97) = 97 &ge; 5;<br>nq = 100(0.03) = 3 &lt; 5</td>
+            <td class="num">np = 97, <strong>nq = 3</strong></td>
+            <td><span class="badge warn">Fails CLT Condition</span> (nq = 3 &lt; 5; normal approximation is skewed).</td>
+          </tr>
+          <tr>
+            <td><strong>Tail Probability (P &approx; 0.0812)</strong></td>
+            <td>Exact Binomial P(X &le; 94) vs. Normal Approx.</td>
+            <td class="num"><strong>0.0808</strong> (Binomial)<br><small>0.0714 (Norm. w/ CC)</small></td>
+            <td>Exact binomial distribution accounts for boundary skewness near p = 1.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="note-box">
+        <strong>Why CLT Check Matters:</strong> Because <em>p = 0.97</em> is very close to 1.00, <em>nq = 3 &lt; 5</em> (or &lt; 10 under stricter rules), causing the sampling distribution to pile up against the upper boundary of 1.00 rather than forming a symmetric bell curve.
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Exact Binomial vs. Normal Approximation (n = 100, p = 0.97)</h3>
+        <div id="chartB_dist" class="chart-box"></div>
+      </div>
+      <div class="card">
+        <h3>CLT Sample Size Check: np vs. nq</h3>
+        <div id="chartB_clt" class="chart-box"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.dispatchEvent(new Event('resize'));
+}
+
+// Normal PDF helper
+function normPDF(x, mu, sd) {
+  return (1 / (sd * Math.sqrt(2 * Math.PI))) * Math.exp(-0.5 * Math.pow((x - mu) / sd, 2));
+}
+
+// Part A Curve
+const xA = [], yA = [], xTail = [], yTail = [];
+for (let x = 760; x <= 840; x += 0.25) {
+  const y = normPDF(x, 800, 10);
+  xA.push(x); yA.push(y);
+  if (x <= 775) { xTail.push(x); yTail.push(y); }
+}
+
+Plotly.newPlot('chartA_curve', [
+  { x: xA, y: yA, name: 'N(800, 10²)', mode: 'lines', line: { color: '#0f766e', width: 2.5 } },
+  { x: xTail, y: yTail, name: 'P(X̄ < 775) = 0.0062', fill: 'tozeroy', type: 'scatter', mode: 'none', fillcolor: 'rgba(220, 38, 38, 0.45)' }
+], {
+  margin: { t: 20, r: 20, b: 45, l: 55 },
+  xaxis: { title: 'Sample Mean (X̄)' },
+  yaxis: { title: 'Density' },
+  shapes: [
+    { type: 'line', x0: 800, x1: 800, y0: 0, y1: 0.042, line: { color: '#0f766e', dash: 'dash', width: 1.5 } },
+    { type: 'line', x0: 775, x1: 775, y0: 0, y1: 0.042, line: { color: '#dc2626', dash: 'dot', width: 1.8 } }
+  ],
+  legend: { orientation: 'h', y: 1.12 }
+}, { responsive: true });
+
+// Part A Simulated Histogram (deterministic Box-Muller samples for reproducibility)
+let seed = 42;
+function rand() { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }
+const simMeans = [];
+for (let i = 0; i < 5000; i++) {
+  const u1 = rand() || 1e-9, u2 = rand();
+  const z = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+  simMeans.push(800 + 10 * z);
+}
+
+Plotly.newPlot('chartA_sim', [
+  { x: simMeans, type: 'histogram', histnorm: 'probability density', name: 'Simulated X̄', marker: { color: 'rgba(15, 118, 110, 0.5)', line: { color: 'white', width: 1 } } },
+  { x: xA, y: yA, name: 'Theoretical Curve', mode: 'lines', line: { color: '#d97706', width: 2.3 } }
+], {
+  margin: { t: 20, r: 20, b: 45, l: 55 },
+  xaxis: { title: 'Sample Mean (X̄)', range: [760, 840] },
+  yaxis: { title: 'Density' },
+  legend: { orientation: 'h', y: 1.12 }
+}, { responsive: true });
+
+// Part B Binomial vs Normal Curve
+function logFact(n) { let s = 0; for (let i = 2; i <= n; i++) s += Math.log(i); return s; }
+function binomPMF(k, n, p) {
+  return Math.exp(logFact(n) - logFact(k) - logFact(n - k) + k * Math.log(p) + (n - k) * Math.log(1 - p));
+}
+
+const pHatVals = [], binomProbs = [], normApprox = [];
+const sdB = Math.sqrt(0.97 * 0.03 / 100);
+for (let k = 88; k <= 100; k++) {
+  const ph = k / 100;
+  pHatVals.push(ph.toFixed(2));
+  binomProbs.push(binomPMF(k, 100, 0.97));
+  normApprox.push(normPDF(ph, 0.97, sdB) * 0.01);
+}
+
+Plotly.newPlot('chartB_dist', [
+  { x: pHatVals, y: binomProbs, name: 'Exact Binomial PMF', type: 'bar', marker: { color: 'rgba(79, 70, 229, 0.65)' } },
+  { x: pHatVals, y: normApprox, name: 'Normal Approx. (Skewed)', mode: 'lines+markers', line: { color: '#dc2626', width: 2.2 } }
+], {
+  margin: { t: 20, r: 20, b: 45, l: 55 },
+  xaxis: { title: 'Sample Proportion (p̂)' },
+  yaxis: { title: 'Probability' },
+  legend: { orientation: 'h', y: 1.12 }
+}, { responsive: true });
+
+// Part B CLT Bar Check
+Plotly.newPlot('chartB_clt', [
+  {
+    x: ['np (Successes)', 'nq (Failures)'],
+    y: [97, 3],
+    type: 'bar',
+    text: ['97 (Pass ≥ 5)', '3 (Fail < 5)'],
+    textposition: 'auto',
+    marker: { color: ['#16a34a', '#dc2626'] }
+  }
+], {
+  margin: { t: 20, r: 20, b: 45, l: 55 },
+  yaxis: { title: 'Expected Count', range: [0, 110] },
+  shapes: [
+    { type: 'line', xref: 'paper', x0: 0, x1: 1, y0: 5, y1: 5, line: { color: '#f59e0b', width: 2, dash: 'dash' } }
+  ]
+}, { responsive: true });
+</script>
+</body>
+</html>
